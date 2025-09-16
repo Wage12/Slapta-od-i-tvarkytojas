@@ -60,7 +60,10 @@ def password_darymas():
 def išsaugoti(fernet, slaptažodis:str):
     listas=[]
     if VAULT_FILE.exists():
-        listas = json.loads(VAULT_FILE.read_text())
+         try:
+             listas = json.loads(VAULT_FILE.read_text())
+          except:
+               listas= []
 
     token = fernet.encrypt(slaptažodis.encode()) 
     token_b64 = base64.urlsafe_b64encode(token).decode()
@@ -139,4 +142,5 @@ def main():
     print("Viso geriausio")
 
 if __name__=="__main__":
+
      main()
